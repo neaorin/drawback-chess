@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { chooseAI, fogPositionDanger, fogSquareDanger, resolveEngineBan, selectFogMove, stockfishRoots, StockfishClient, variantMove, type EnginePort } from '../src/ai';
+import { chooseAI, fogKingExposure, fogPositionDanger, fogSquareDanger, resolveEngineBan, selectFogMove, stockfishRoots, StockfishClient, variantMove, type EnginePort } from '../src/ai';
 import { DRAWBACKS, fogVisibility, index, legalMoves, newGame, other, play, positionKey, repetitionCount, transition, uci, type Game } from '../src/game';
 import { initialRules, needsEngineBan } from '../src/drawback-state';
 import { attacked, defended, preview } from '../src/drawback-helpers';
@@ -30,6 +30,41 @@ function bare(): Game {
 describe('AI constraints', () => {
   beforeEach(() => { vi.spyOn(Math, 'random').mockReturnValue(0); });
   afterEach(() => { vi.restoreAllMocks(); });
+
+  it.each(['w', 'b'] as const)('measures newly opened fog king lines and respects remaining blockers for %s', color => {
+    const g = bare();
+    g.board.fill(null);
+    g.turn = color;
+    const at = (name: string) => color === 'b' ? index(name) : 63 - index(name);
+    g.board[at('g8')] = { color, kind: 'k' };
+    for (const name of ['f7', 'g7', 'h7']) g.board[at(name)] = { color, kind: 'p' };
+    const unknown = new Set<number>();
+    const before = fogKingExposure(g, unknown);
+    const opened = preview(g, { from: at('f7'), to: at('f5') });
+    expect(fogKingExposure(opened, unknown) - before).toBe(60);
+    expect(fogKingExposure(preview(g, { from: at('f7'), to: at('f6') }), unknown)).toBe(fogKingExposure(opened, unknown));
+    opened.board[at('e6')] = { color, kind: 'n' };
+    expect(fogKingExposure(opened, unknown) - before).toBe(10);
+    opened.board[at('e6')] = null;
+    expect(fogKingExposure(opened, new Set([at('e6')])) - before).toBe(10);
+    opened.board[at('e6')] = { color: other(color), kind: 'r' };
+    expect(fogKingExposure(opened, unknown) - before).toBe(10);
+    opened.board[at('e6')] = { color: other(color), kind: 'b' };
+    expect(fogKingExposure(opened, unknown)).toBe(before);
+    g.board[at('f7')] = { color, kind: 'b' };
+    expect(fogKingExposure(preview(g, { from: at('f7'), to: at('h5') }), unknown) - before).toBe(60);
+  });
+
+  it.each(['w', 'b'] as const)('continues moving pawns during the first four fog turns for %s', color => {
+    let g = newGame('fog', 'fog', 42);
+    let pawnMoves = 0;
+    for (let ply = 0; ply < 8 && !g.result; ply++) {
+      const move = variantMove(g);
+      if (g.turn === color && g.board[move.from]!.kind === 'p') pawnMoves++;
+      g = play(g, move);
+    }
+    expect(pawnMoves).toBeGreaterThanOrEqual(1);
+  });
 
   it.each(['w', 'b'] as const)('prefers a defended fog rook move onto a file without friendly pawns for %s', color => {
     const g = bare();

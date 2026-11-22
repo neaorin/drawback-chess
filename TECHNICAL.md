@@ -478,6 +478,15 @@ Safer destinations lower the resulting position's risk more than dangerous ones,
 so moving a king to safety is still preferred to leaving it exposed. Safety
 improvements account for every friendly piece, not just the one moving, and
 never inspect unseen attackers.
+King shielding also compares unobstructed ray lengths before and after a move.
+Each empty square toward the enemy side contributes 10 exposure points; sideways
+and backward rays contribute 5. Friendly pieces, visible enemies, and unknown
+occupants stop rays. Rays ending in a visible attacking bishop, rook, or queen
+are excluded because whole-position danger already charges that attack.
+The exposure change is capped at 30 points, then weighted by 0.2 and the
+remaining enemy material fraction inferred from known captures. Its effective
+maximum is 6 points per move, fading as enemy material disappears. This rewards
+closed lines without displacing pawn development or worthwhile captures.
 Fog move selection gives the highest-scoring move an 80% chance when alternatives
 score within 10% of its score. The remaining 20% is split proportionally to
 the alternatives' scores. For negative best scores the cutoff is

@@ -142,6 +142,34 @@ export function fogPositionDanger(observed: Game, unknown: ReadonlySet<number>, 
   }, 0);
 }
 
+export function fogKingExposure(observed: Game, unknown: ReadonlySet<number>): number {
+  const king = observed.board.findIndex(piece => piece?.color === observed.turn && piece.kind === 'k');
+  if (king < 0) return 0;
+  let exposure = 0;
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      let length = 0;
+      for (let row = Math.floor(king / 8) + dr, col = king % 8 + dc;
+        row >= 0 && row < 8 && col >= 0 && col < 8; row += dr, col += dc) {
+        const at = row * 8 + col;
+        if (unknown.has(at)) break;
+        const piece = observed.board[at];
+        if (piece) {
+          // Visible sliding attacks are already charged by whole-position danger.
+          if (piece.color !== observed.turn && (piece.kind === 'q' ||
+            piece.kind === (dr !== 0 && dc !== 0 ? 'b' : 'r'))) length = 0;
+          break;
+        }
+        length++;
+      }
+      const forward = dr === (observed.turn === 'w' ? -1 : 1);
+      exposure += length * (forward ? 10 : 5);
+    }
+  }
+  return exposure;
+}
+
 export function selectFogMove(scored: { move: Move; score: number }[]): Move {
   const ranked = [...scored].sort((a, b) => b.score - a.score);
   const best = ranked[0];
@@ -178,6 +206,7 @@ function fogMove(g: Game): Move {
     drawbacks: { ...g.drawbacks, [enemy]: null },
   };
   const dangerBefore = fogPositionDanger(observed, occupied, Math.max(0, startingMaterial - capturedMaterial));
+  const exposureBefore = fogKingExposure(observed, occupied);
   const scored: { move: Move; score: number }[] = [];
   for (const move of legalMoves(g)) {
     const piece = g.board[move.from]!;
@@ -188,6 +217,8 @@ function fogMove(g: Game): Move {
     if (move.capture !== undefined) unknown.delete(move.capture);
     const materialLeft = Math.max(0, startingMaterial - capturedMaterial - (captured ? values[captured.kind] : 0));
     const safetyImprovement = dangerBefore - fogPositionDanger(next, unknown, materialLeft);
+    const shieldImprovement = Math.max(-30, Math.min(30, exposureBefore - fogKingExposure(next, unknown))) *
+      0.2 * materialLeft / startingMaterial;
     const supportBoard = [...next.board];
     for (const square of unknown) supportBoard[square] = { color: enemy, kind: 'p' };
     const supported = defended({ ...next, board: supportBoard }, move.to, g.turn);
@@ -201,7 +232,7 @@ function fogMove(g: Game): Move {
     const developmentBonus = developing ? piece.kind === 'n' || piece.kind === 'b' ? 100 : 30 : 0;
     const openFileBonus = piece.kind === 'r' && supported &&
       !next.board.some((occupant, at) => at % 8 === col && occupant?.color === g.turn && occupant.kind === 'p') ? 20 : 0;
-    const score = captureScore + safetyImprovement + (supported ? 40 : 0) + openFileBonus + developmentBonus + (move.castle ? 60 : 0) +
+    const score = captureScore + safetyImprovement + shieldImprovement + (supported ? 40 : 0) + openFileBonus + developmentBonus + (move.castle ? 60 : 0) +
       (move.promotion ? values[move.promotion] : 0) +
       (piece.kind === 'p' ? advance * 9 : 0) +
       (7 - Math.abs(3.5 - col) - Math.abs(3.5 - row)) * 4;
