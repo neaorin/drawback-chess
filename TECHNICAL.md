@@ -60,6 +60,8 @@ and both players' drawbacks with difficulty levels beside their names. Review th
 board or choose Play again. Reloading a finished save does not reopen it.
 Use the toggle switch on the right of the header to switch between light and dark.
 Your choice is saved locally; without a saved choice, the system theme is used.
+The drawback list shows each drawback's difficulty badge after its name, using
+the same difficulty labels and colors as the new-game selector.
 The GitHub icon at the right of the header opens the project repository in a new tab.
 It appears before the sound and theme toggles on the same row, including on
 narrow screens; the controls wrap together

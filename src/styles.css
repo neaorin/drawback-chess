@@ -270,7 +270,8 @@ select { width: 100%; padding: 12px; border: 1px solid var(--cp-border); border-
 .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .glossary article { padding: 16px; border: 1px solid var(--cp-border); border-radius: 10px; display: flex; gap: 10px; }
 .glossary-number { font-family: Consolas, monospace; font-size: 11px; color: var(--cp-accent); padding-top: 3px; }
-.glossary h3 { font-size: 14px; margin: 0 0 8px; }
+.glossary h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; margin: 0 0 8px; }
+.glossary h3 .difficulty-badge { margin: 0; }
 .glossary p { font-size: 11px; line-height: 1.7; color: var(--cp-text-soft); margin: 0; }
 .modal > .small-note { font-size: 10px; margin-bottom: 0; }
 .rules-list { color: var(--cp-text-muted); font-size: 12px; line-height: 1.8; }

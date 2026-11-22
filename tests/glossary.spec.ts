@@ -504,6 +504,30 @@ test('river markers leave the center clear and follow orientation, reload and re
   await checkTerrain();
 });
 
+test('glossary shows each difficulty after its name and retains badges when searching', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /The drawbacks/ }).click();
+  const headings = page.locator('.glossary h3');
+  await expect(headings).toHaveCount(DRAWBACKS.length);
+  expect(await headings.evaluateAll(elements => elements.map(element => ({
+    name: element.firstElementChild!.textContent,
+    difficulty: element.querySelector('.difficulty-badge')!.textContent!.replace('■', '').trim(),
+    className: element.querySelector('.difficulty-badge')!.className,
+  })))).toEqual(DRAWBACKS.map(drawback => {
+    const level = difficultyLevel(drawback.difficulty);
+    return { name: drawback.name, difficulty: level.label, className: `difficulty-badge ${level.className}` };
+  }));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByRole('searchbox', { name: 'Find a drawback' }).fill('always check');
+  await expect(headings).toHaveCount(1);
+  const badge = headings.locator('.difficulty-badge');
+  await expect(badge).toBeVisible();
+  const bounds = await badge.boundingBox();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  await expect(page.locator('.glossary article p')).toContainText('If you are checked');
+});
+
 test('all glossary drawbacks can be selected and a parameterized rule survives reload', async ({ page }) => {
   const game = newGame('crusade', 'horse', 12345);
   await page.addInitScript(game => {
