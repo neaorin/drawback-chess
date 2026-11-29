@@ -191,6 +191,14 @@ main { margin: 0 auto; }
 .history-navigation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 11px; color: var(--cp-text-soft); }
 .history-navigation > button:not(.text-button) { padding: 5px 12px; border: 1px solid var(--cp-border); border-radius: 6px; background: var(--cp-surface); font-size: 18px; }
 .sidebar { display: flex; flex-direction: column; gap: 16px; }
+.drawback-panels { display: contents; }
+.sidebar .turn-card { order: 0; }
+.sidebar .drawback-card { order: 1; }
+.sidebar .opponent-card { order: 2; }
+.sidebar .history-card { order: 3; }
+.sidebar .history-navigation { order: 4; }
+.sidebar .board-toolbar { order: 5; }
+.sidebar .engine-note { order: 6; }
 .turn-card { padding: 4px 0 5px; }
 .turn-card .eyebrow { justify-content: space-between; }
 .live-tag { font-size: 8px; font-weight: 650; color: var(--cp-success); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 4px; padding: 4px 6px; letter-spacing: .7px; }
@@ -316,7 +324,7 @@ select { width: 100%; padding: 12px; border: 1px solid var(--cp-border); border-
   .player-name > span { display: none; }
   .board-frame { width: 100%; }
   .piece { font-size: clamp(30px, 8.5vw, 65px); }
-  .turn-card { order: 3; min-height: auto; padding-bottom: 0; }
+  .sidebar .turn-card { order: 3; min-height: auto; padding-bottom: 0; }
   .turn-card p { max-width: 100%; }
   .drawback-card { order: 1; border-radius: 10px; position: relative; }
   .drawback-content { min-height: 0; padding: 8px 12px; }
@@ -337,12 +345,12 @@ select { width: 100%; padding: 12px; border: 1px solid var(--cp-border); border-
   .history-navigation > button:not(.text-button) { min-width: 44px; min-height: 44px; }
   .board-toolbar { order: 5; margin-top: 0; padding: 0; }
   .board-toolbar button { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
-  .opponent-card { order: 6; align-self: start; }
-  .history-card { order: 7; align-self: start; }
+  .sidebar .opponent-card { order: 6; align-self: start; }
+  .sidebar .history-card { order: 7; align-self: start; }
   .tabs { padding: 0 12px; gap: 14px; }
   .tabs button { font-size: 10px; }
   .move-history { height: 170px; }
-  .engine-note { order: 8; }
+  .sidebar .engine-note { order: 8; }
   .bottom-note { align-items: flex-start; padding: 16px; margin: 24px 0; gap: 10px; }
   .bottom-note button { display: none; }
   footer > span:last-child { font-size: 7px; }
@@ -359,8 +367,28 @@ select { width: 100%; padding: 12px; border: 1px solid var(--cp-border); border-
   .board-toolbar { margin-top: 8px; padding: 6px 0; }
 }
 @media (min-width: 821px) {
-  .history-navigation { flex-wrap: nowrap; }
+  .history-navigation { margin-top: 0; gap: 6px; }
+  .board-toolbar { margin-top: 0; }
   .board-toolbar > span { white-space: nowrap; }
+  .drawback-content { min-height: 0; }
+}
+@media (min-width: 1121px) {
+  .game-layout { width: 100%; grid-template-columns: minmax(240px, 1fr) minmax(0, min(var(--board-max-size, 700px), calc(100% - 568px))) minmax(280px, 1fr); grid-template-rows: repeat(4, min-content) 1fr; gap: 16px 24px; }
+  .board-column { grid-column: 2; grid-row: 1 / 6; }
+  .sidebar { display: contents; }
+  .sidebar > * { min-width: 0; }
+  .turn-card { grid-column: 1; grid-row: 1; }
+  .history-card { grid-column: 1; grid-row: 2; }
+  .history-navigation { grid-column: 1; grid-row: 3; }
+  .board-toolbar { grid-column: 1; grid-row: 4; }
+  .engine-note { grid-column: 1; grid-row: 5; }
+  .drawback-panels { display: flex; flex-direction: column; gap: 16px; grid-column: 3; grid-row: 2 / 6; }
+}
+@media (min-width: 1121px) and (max-height: 900px) {
+  .site-header { height: 64px; }
+  .game-actions { padding: 8px 0; }
+  .player-row { min-height: 48px; padding-bottom: 8px; }
+  .board-frame + .player-row { padding-top: 8px; }
 }
 @media (max-width: 480px) {
   .app-shell { padding: 0 16px; }
