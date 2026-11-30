@@ -6,7 +6,7 @@ drawback that changes how they can play. You know yours, but discovering your
 opponent's limitations is part of the strategy. Reveal your drawback whenever
 you want.
 
-Play against the computer or a friend on the same device, with **181 drawbacks**
+Play against the computer or a friend on the same device, with **182 drawbacks**
 to choose from or assign randomly. The game enforces restrictions and highlights
 legal moves when you select a piece. With Scorched Earth, your permanently
 forbidden destinations have the same translucent red highlight as Unlucky,
@@ -28,7 +28,7 @@ opponent with no legal moves to win. Threefold repetition ends in a draw.
 | Secret Garden | Protect two secret squares: you cannot land on them, and an opponent landing there loses you the game. |
 | Fog of War | Only your pieces and the squares they can reach are visible. |
 
-See [all 181 drawbacks](DRAWBACKS.md) for the full list.
+See [all 182 drawbacks](DRAWBACKS.md) for the full list.
 
 ## Install and run
 

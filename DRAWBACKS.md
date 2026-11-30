@@ -2,7 +2,7 @@
 
 [Back to the README](README.md)
 
-All 181 drawbacks available in the game. Random squares, ranks, piece types,
+All 182 drawbacks available in the game. Random squares, ranks, piece types,
 and move schedules are assigned when a game starts.
 
 | Drawback | The catch |
@@ -75,6 +75,7 @@ and move schedules are assigned when a game starts.
 | Going the Distance | You must move at least as far as your opponent's last move (or lose) |
 | Guerilla Tactics | After playing a capturing move, you must return the capturing piece to its previous location if possible |
 | Haunted | You can't move to a square that you have captured on |
+| Heavy Traffic | Your rooks and queen can't pass through enemy-attacked squares, including the rook when castling. They may start or land on attacked squares. |
 | Hedonic Treadmill | You must move a piece at least as valuable as your opponent's last moved piece |
 | Hipster | Can't move the same piece type as your opponent's last move |
 | Hold them Back | You lose if your opponent moves a pawn to your side of the board |

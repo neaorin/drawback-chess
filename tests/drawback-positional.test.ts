@@ -61,6 +61,7 @@ const scenarios: Scenario[] = [
   { id: 'friendly-fire', pieces: { a1: 'wr', c2: 'wn' }, forbidden: 'a1a2', allowed: 'a1a3' },
   { id: 'get-down-mr-president', pieces: { e1: 'wk', e8: 'br', a1: 'wr' }, forbidden: 'e1f1', allowed: 'a1a2' },
   { id: 'gloomstalker', pieces: { a1: 'wr', a4: 'bp', d1: 'wr', d4: 'bp' }, forbidden: 'd1d4', allowed: 'a1a4' },
+  { id: 'heavy-traffic', pieces: { a1: 'wr', b4: 'bp' }, forbidden: 'a1a4', allowed: 'a1a3' },
   { id: 'horse-eats-first', pieces: { a1: 'wr', a4: 'bp', d2: 'wn', f3: 'bp' }, forbidden: 'a1a4', allowed: 'd2f3' },
   { id: 'indecisive', pieces: { d4: 'wr', d6: 'bp', f4: 'bp', a1: 'wr', a3: 'bp' }, forbidden: 'd4d6', allowed: 'a1a3' },
   { id: 'inside-the-lines', pieces: { d4: 'wr', a2: 'wr' }, forbidden: 'd4d8', allowed: 'a2a3' },
@@ -150,6 +151,53 @@ describe('positional drawback filters', () => {
 });
 
 describe('positional boundaries and geometry', () => {
+  describe('Heavy Traffic', () => {
+    it('allows attacked origins, attacked destinations, and capturing an attacker', () => {
+      const ctx = context('heavy-traffic', { d4: 'wr', d5: 'br', f8: 'br' });
+      expect(selected(ctx)).toContain('d4f4');
+      expect(selected(ctx)).toContain('d4e4');
+      expect(selected(ctx)).toContain('d4d5');
+      expect(selected(ctx)).not.toContain('d4g4');
+    });
+
+    it('does not let the origin shield intermediate squares after the piece leaves', () => {
+      const ctx = context('heavy-traffic', { d4: 'wr', d1: 'br' });
+      expect(selected(ctx)).toContain('d4d5');
+      expect(selected(ctx)).not.toContain('d4d6');
+    });
+
+    it('restricts diagonal queen paths but leaves bishops, knights and pawns unrestricted', () => {
+      expect(selected(context('heavy-traffic', { a1: 'wq', a3: 'bp' }))).toContain('a1b2');
+      expect(selected(context('heavy-traffic', { a1: 'wq', a3: 'bp' }))).not.toContain('a1c3');
+      const fixtures: Pieces[] = [{ a1: 'wb', a3: 'bp' }, { a1: 'wn', a3: 'bp' }, { a2: 'wp', b4: 'bp' }];
+      for (const pieces of fixtures) {
+        const ctx = context('heavy-traffic', pieces);
+        expect(positionalMoves(ctx)).toEqual(ctx.moves);
+      }
+    });
+
+    it('uses pawn diagonals, respects blockers and ignores enemy capture restrictions', () => {
+      expect(selected(context('heavy-traffic', { a1: 'wr', a4: 'bp' }))).toContain('a1a4');
+      expect(selected(context('heavy-traffic', { a1: 'wr', h3: 'br', d3: 'bp' }))).toContain('a1a8');
+      const ctx = context('heavy-traffic', { a1: 'wr', h3: 'br' });
+      ctx.g.drawbacks.b = 'tower-defense';
+      expect(selected(ctx)).not.toContain('a1a4');
+    });
+
+    it.each(['w', 'b'] as const)('checks only rook intermediate squares when %s castles', color => {
+      const check = (pieces: Pieces) => selected(context('heavy-traffic',
+        color === 'w' ? pieces : Object.fromEntries(Object.entries(pieces).map(([at, piece]) =>
+          [at[0] + (9 - Number(at[1])), `${piece[0] === 'w' ? 'b' : 'w'}${piece[1] as Kind}`])), color));
+      const queenside = color === 'w' ? 'e1c1' : 'e8c8';
+      const kingside = color === 'w' ? 'e1g1' : 'e8g8';
+      expect(check({ e1: 'wk', a1: 'wr', b8: 'br' })).not.toContain(queenside);
+      expect(check({ e1: 'wk', a1: 'wr', c8: 'br' })).not.toContain(queenside);
+      expect(check({ e1: 'wk', a1: 'wr', a8: 'br', d8: 'br' })).toContain(queenside);
+      expect(check({ e1: 'wk', h1: 'wr', g8: 'br' })).not.toContain(kingside);
+      expect(check({ e1: 'wk', h1: 'wr', e8: 'br', f8: 'br', h8: 'br' })).toContain(kingside);
+    });
+  });
+
   it('does not mutate the context, board, parameters or candidate moves', () => {
     for (const id of POSITIONAL_IDS) {
       const ctx = context(id, { e1: 'wk', h1: 'wr', a2: 'wp', d1: 'wq', a8: 'bk', c6: 'bb' });

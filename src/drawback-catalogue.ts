@@ -75,6 +75,7 @@ export const DRAWBACKS = [
   { id: 'going-the-distance', name: 'Going the Distance', difficulty: 95, tag: 'GOING THE DISTANCE', description: `You must move at least as far as your opponent's last move (or lose)` },
   { id: 'guerilla-tactics', name: 'Guerilla Tactics', difficulty: 51, tag: 'GUERILLA TACTICS', description: `After playing a capturing move, you must return the capturing piece to its previous location if possible` },
   { id: 'haunted', name: 'Haunted', difficulty: 28, tag: 'HAUNTED', description: `You can't move to a square that you have captured on` },
+  { id: 'heavy-traffic', name: 'Heavy Traffic', difficulty: 65, tag: 'CLEAR A PATH', description: `Your rooks and queen can't pass through enemy-attacked squares, including the rook when castling. They may start or land on attacked squares.` },
   { id: 'hedonic-treadmill', name: 'Hedonic Treadmill', difficulty: 76, tag: 'HEDONIC TREADMILL', description: `You must move a piece at least as valuable as your opponent's last moved piece` },
   { id: 'hipster', name: 'Hipster', difficulty: 26, tag: 'HIPSTER', description: `Can't move the same piece type as your opponent's last move` },
   { id: 'hold-them-back', name: 'Hold them Back', difficulty: 55, tag: 'HOLD THEM BACK', description: `You lose if your opponent moves a pawn to your side of the board` },

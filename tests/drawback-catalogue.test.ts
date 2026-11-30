@@ -52,10 +52,10 @@ describe('complete glossary coverage', () => {
     expect(DRAWBACKS.find(d => d.id === 'active-volcano')?.difficulty).toBe(17);
   });
 
-  it('has 181 unique names and IDs with no unenforced catalogue entries', () => {
-    expect(DRAWBACKS).toHaveLength(181);
-    expect(new Set(DRAWBACKS.map(d => d.name)).size).toBe(181);
-    expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(181);
+  it('has 182 unique names and IDs with no unenforced catalogue entries', () => {
+    expect(DRAWBACKS).toHaveLength(182);
+    expect(new Set(DRAWBACKS.map(d => d.name)).size).toBe(DRAWBACKS.length);
+    expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(DRAWBACKS.length);
     const handled = new Set<string>([
       ...POSITIONAL_IDS, ...TEMPORAL_IDS, ...LOSS_IDS,
       'command', 'even', 'alternator', 'horse', 'cess', 'fog', 'now-kiss', 'ichthyophobe', 'shapeshifter',

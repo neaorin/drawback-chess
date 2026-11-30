@@ -12,7 +12,7 @@ export const POSITIONAL_IDS = [
   'eat-your-vegetables', 'eisoptrophobia', 'elephants-fear-mice', 'entrenched',
   'exclusivity-clause', 'eye-of-sauron', 'false-prophets', 'far-sighted',
   'femme-fatale', 'forward-march', 'friendly-fire', 'get-down-mr-president',
-  'gloomstalker', 'horse-eats-first', 'indecisive', 'inside-the-lines',
+  'gloomstalker', 'heavy-traffic', 'horse-eats-first', 'indecisive', 'inside-the-lines',
   'just-passing-through', 'lame-duck', 'leading-the-charge', 'leaps-and-bounds',
   'left-for-dead', 'lethal-attraction', 'medusa', 'messy-divorce', 'no-shuffling',
   'noblesse-oblige', 'outflanked', 'pack-mentality', 'peons-first', 'power-cells',
@@ -124,6 +124,20 @@ export function positionalMoves(ctx: RuleContext): Move[] {
       return filter(m => kind(m) !== 'k' || ownKing === undefined || !attacked(g, ownKing, enemy));
     case 'gloomstalker':
       return filter(m => !capture(m) || shade(m.from) === 1);
+    case 'heavy-traffic':
+      return every((from, to, type, m) => {
+        if (type !== 'r' && type !== 'q') return true;
+        const board = [...g.board];
+        // Vacate the origins so moving pieces cannot shield their own route.
+        board[m.from] = null;
+        if (m.castle) board[m.castle.rookFrom] = null;
+        const route = { ...g, board, ep: null, kingPass: null };
+        const dr = Math.sign(row(to) - row(from)), dc = Math.sign(file(to) - file(from));
+        for (let r = row(from) + dr, f = file(from) + dc; r * 8 + f !== to; r += dr, f += dc) {
+          if (defended(route, r * 8 + f, enemy)) return false;
+        }
+        return true;
+      });
     case 'horse-eats-first':
       return filter(m => !capture(m) || kind(m) === 'n' || squares(g, color, 'n').length === 0);
     case 'indecisive': {

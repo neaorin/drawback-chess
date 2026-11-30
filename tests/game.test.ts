@@ -15,6 +15,15 @@ function move(g: Game, from: string, to: string, promotion?: 'q' | 'r' | 'b' | '
 }
 const has = (g: Game, from: string, to: string) => legalMoves(g).some(m => m.from === index(from) && m.to === index(to));
 
+describe('Heavy Traffic enforcement', () => {
+  it('rejects crossing attacks through the public move API while allowing an attacked landing', () => {
+    const g = position({ h1: 'wk', h8: 'bk', a1: 'wr', b4: 'bp' }, 'heavy-traffic');
+    expect(has(g, 'a1', 'a4')).toBe(false);
+    expect(() => move(g, 'a1', 'a4')).toThrow();
+    expect(move(g, 'a1', 'a3').board[index('a3')]).toEqual({ color: 'w', kind: 'r' });
+  });
+});
+
 describe('king attack warnings', () => {
   it('does not highlight safe kings or attacks blocked by pieces', () => {
     expect(attackedKings(newGame())).toEqual(new Set());
@@ -148,7 +157,7 @@ describe('piece geometry and king-capture variant', () => {
 });
 
 describe('drawbacks', () => {
-  it('has 181 distinct definitions', () => expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(181));
+  it('has distinct definitions', () => expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(DRAWBACKS.length));
   it('Castle Doctrine loses immediately on rook capture, not merely a threat', () => {
     const g = position({ e1: 'wk', h8: 'bk', a1: 'wr', a8: 'br' }, 'castle');
     g.turn = 'b';

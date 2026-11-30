@@ -275,7 +275,7 @@ test('difficulty-specific Random options assign a matching drawback in local pla
   for (const level of DIFFICULTY_LEVELS) {
     await page.getByRole('button', { name: /New game/ }).click();
     await expect(page.locator('#drawback-choice optgroup[label="Random options"] option')).toHaveCount(6);
-    await expect(page.locator('#drawback-choice optgroup[label="Individual drawbacks"] option')).toHaveCount(181);
+    await expect(page.locator('#drawback-choice optgroup[label="Individual drawbacks"] option')).toHaveCount(DRAWBACKS.length);
     await page.getByRole('button', { name: /Pass & play/ }).click();
     await page.locator('#drawback-choice').selectOption(level.choice);
     await expect(page.locator('.difficulty-badge')).toContainText(level.label);

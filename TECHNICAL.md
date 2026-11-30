@@ -67,7 +67,7 @@ It appears before the sound and theme toggles on the same row, including on
 narrow screens; the controls wrap together
 when there is not enough room beside the logo.
 This browser-based, local-first implementation is built with React, TypeScript,
-and Vite, with all 181 glossary drawbacks and automatic game saving.
+and Vite, with all 181 glossary drawbacks plus Heavy Traffic and automatic game saving.
 
 ## Run
 
@@ -268,7 +268,8 @@ opportunity expires after one reply. Pawn en passant also expires after one repl
 ### Available drawbacks
 
 All **181 drawbacks** in the [Drawback glossary](https://www.drawbackchess.com/glossary)
-are available in the new-game selector and in-game glossary. This includes
+are available in the new-game selector and in-game glossary, alongside the custom
+Heavy Traffic drawback, for 182 total. This includes
 movement and capture restrictions, compulsory moves, randomized terrain and
 turn restrictions, piece-specific memory, deadlines, and additional losses.
 Each catalogue entry stores a `difficulty` from 0 to 100, extracted from the
@@ -276,6 +277,14 @@ archived indicator's `left` percentage with the decimal part discarded. The
 top triangle (`top: 0px; transform: translateX(-50%)`) is the source of truth:
 The catalogue retains subsequent rating corrections (Absolution is 27).
 These are snapshot ratings, not recalculated from local games.
+
+Heavy Traffic has a provisional local difficulty of 45. Rooks and queens may
+start or land on attacked squares, but every intermediate square must be free
+of enemy attacks. This also checks the rook's intermediate squares when castling;
+it does not impose ordinary check restrictions on the king. Attacks use enemy
+capture geometry, not their hidden drawback, with moving pieces removed from
+their origins so they cannot shield their own route. Pawn forward moves are not
+attacks, and other blockers still stop attack rays.
 
 Some examples:
 
