@@ -2,7 +2,7 @@
 
 [Back to the README](README.md)
 
-All 183 drawbacks available in the game. Random squares, ranks, piece types,
+All 184 drawbacks available in the game. Random squares, ranks, piece types,
 and move schedules are assigned when a game starts.
 
 | Drawback | The catch |
@@ -117,6 +117,7 @@ and move schedules are assigned when a game starts.
 | Ooh Shiny | If you can capture a piece in a way that doesn't expose your capturing piece to recapture, you must |
 | Out of Breath | You can only move your king once |
 | Outflanked | Except for capturing kings, you can't capture on the rim |
+| Overextended | Every move must leave no more than two of your non-pawn pieces in the opponent's half  |
 | Pack Mentality | Your pieces must move to squares adjacent to another one of your pieces |
 | Pacman | If you can capture a pawn, you must |
 | Paranoid | Your king must always be defended (you must be able to recapture if it were captured, or you lose) |

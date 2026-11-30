@@ -77,6 +77,7 @@ const scenarios: Scenario[] = [
   { id: 'no-shuffling', pieces: { a1: 'wr' }, forbidden: 'a1b1', allowed: 'a1a2' },
   { id: 'noblesse-oblige', pieces: { d4: 'wq', d6: 'bp', f4: 'bq' }, forbidden: 'd4d6', allowed: 'd4f4' },
   { id: 'outflanked', pieces: { d4: 'wr', a4: 'bp', d6: 'bp' }, forbidden: 'd4a4', allowed: 'd4d6' },
+  { id: 'overextended', pieces: { a5: 'wn', b5: 'wb', d4: 'wr' }, forbidden: 'd4d5', allowed: 'd4e4' },
   { id: 'pack-mentality', pieces: { a1: 'wr', c2: 'wp' }, forbidden: 'a1a2', allowed: 'a1b1' },
   { id: 'peons-first', pieces: { a1: 'wr', a2: 'wp', d1: 'wr' }, forbidden: 'a1b1', allowed: 'd1d2' },
   { id: 'power-cells', pieces: { a1: 'wr', b2: 'wp', c2: 'wp' }, forbidden: 'a1a4', allowed: 'a1a3' },
@@ -152,6 +153,36 @@ describe('positional drawback filters', () => {
 });
 
 describe('positional boundaries and geometry', () => {
+  describe.each(['w', 'b'] as const)('Overextended for %s', color => {
+    const invasion = (pieces: Pieces) => context('overextended',
+      color === 'w' ? pieces : rotatePieces(pieces), color);
+    const code = (move: string) => color === 'w' ? move : rotateMove(move);
+
+    it('allows the second invader, excludes pawns and enemies, and counts the king', () => {
+      expect(selected(invasion({ a5: 'wn', d4: 'wr', b5: 'wp', h6: 'bq' }))).toContain(code('d4d5'));
+      const ctx = invasion({ a5: 'wn', b5: 'wb', d4: 'wk', f4: 'wp' });
+      expect(selected(ctx)).not.toContain(code('d4d5'));
+      expect(selected(ctx)).toContain(code('f4f5'));
+    });
+
+    it('allows invaders to reposition, capture or retreat at the limit', () => {
+      const ctx = invasion({ a5: 'wn', d5: 'wr', d7: 'bq' });
+      for (const move of ['d5d6', 'd5d7', 'd5d4']) expect(selected(ctx)).toContain(code(move));
+      expect(selected(invasion({ a5: 'wn', d5: 'wr', f4: 'wr', f6: 'bk' }))).not.toContain(code('f4f6'));
+    });
+
+    it('counts every promotion as a non-pawn invader', () => {
+      const full = invasion({ a5: 'wn', b5: 'wb', g7: 'wp', h8: 'br' });
+      const available = invasion({ a5: 'wn', g7: 'wp', h8: 'br' });
+      for (const promotion of ['q', 'r', 'b', 'n']) {
+        for (const move of ['g7g8', 'g7h8']) {
+          expect(selected(full)).not.toContain(code(move + promotion));
+          expect(selected(available)).toContain(code(move + promotion));
+        }
+      }
+    });
+  });
+
   describe.each(['w', 'b'] as const)('Home Guard for %s', color => {
     const guard = (pieces: Pieces) => context('home-guard',
       color === 'w' ? pieces : rotatePieces(pieces), color);

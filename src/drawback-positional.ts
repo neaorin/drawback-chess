@@ -15,7 +15,7 @@ export const POSITIONAL_IDS = [
   'gloomstalker', 'heavy-traffic', 'home-guard', 'horse-eats-first', 'indecisive', 'inside-the-lines',
   'just-passing-through', 'lame-duck', 'leading-the-charge', 'leaps-and-bounds',
   'left-for-dead', 'lethal-attraction', 'medusa', 'messy-divorce', 'no-shuffling',
-  'noblesse-oblige', 'outflanked', 'pack-mentality', 'peons-first', 'power-cells',
+  'noblesse-oblige', 'outflanked', 'overextended', 'pack-mentality', 'peons-first', 'power-cells',
   'professional-courtesy', 'protected-pawns', 'punching-down', 'reflective',
   'respectful', 'rook-fan-club', 'royal-berth', 'scouting-ahead', 'secret-garden',
   'separation-anxiety', 'separation-of-church-and-state', 'shadow-queen',
@@ -177,6 +177,9 @@ export function positionalMoves(ctx: RuleContext): Move[] {
       return filter(m => !capture(m) || !royal(kind(m)) || royal(victim(m)));
     case 'outflanked':
       return filter(m => !capture(m) || victim(m) === 'k' || !rim(m.capture!));
+    case 'overextended':
+      return filter(m => ctx.after(m).board.filter((p, at) =>
+        p?.color === color && p.kind !== 'p' && advance(at, color) >= 4).length <= 2);
     case 'pack-mentality':
       return every((_from, to, _type, m) => near(ctx.after(m), to));
     case 'peons-first':

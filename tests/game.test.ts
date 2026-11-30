@@ -15,6 +15,14 @@ function move(g: Game, from: string, to: string, promotion?: 'q' | 'r' | 'b' | '
 }
 const has = (g: Game, from: string, to: string) => legalMoves(g).some(m => m.from === index(from) && m.to === index(to));
 
+describe('Overextended enforcement', () => {
+  it('rejects a third invader through the public API while allowing a pawn to advance', () => {
+    const g = position({ h1: 'wk', h8: 'bk', a5: 'wn', b5: 'wb', d4: 'wr', f4: 'wp' }, 'overextended');
+    expect(() => move(g, 'd4', 'd5')).toThrow();
+    expect(move(g, 'f4', 'f5').board[index('f5')]).toEqual({ color: 'w', kind: 'p' });
+  });
+});
+
 describe('Home Guard enforcement', () => {
   it('lets an opponent capture a guard but requires restoring the reserve on the next move', () => {
     const g = position({ h1: 'wk', h8: 'bk', a1: 'wr', b2: 'wn', d3: 'wr', b8: 'br' }, null, 'b');

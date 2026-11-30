@@ -117,6 +117,7 @@ export const DRAWBACKS = [
   { id: 'ooh-shiny', name: 'Ooh Shiny', difficulty: 24, tag: 'OOH SHINY', description: `If you can capture a piece in a way that doesn't expose your capturing piece to recapture, you must` },
   { id: 'out-of-breath', name: 'Out of Breath', difficulty: 21, tag: 'OUT OF BREATH', description: `You can only move your king once` },
   { id: 'outflanked', name: 'Outflanked', difficulty: 27, tag: 'OUTFLANKED', description: `Except for capturing kings, you can't capture on the rim` },
+  { id: 'overextended', name: 'Overextended', difficulty: 50, tag: 'LIMIT YOUR INVASION', description: `Every move must leave no more than two of your non-pawn pieces in the opponent's half: ranks 5-8 as White or 1-4 as Black. Kings and promoted pieces count; pawns do not.` },
   { id: 'pack-mentality', name: 'Pack Mentality', difficulty: 74, tag: 'PACK MENTALITY', description: `Your pieces must move to squares adjacent to another one of your pieces` },
   { id: 'pacman', name: 'Pacman', difficulty: 75, tag: 'PACMAN', description: `If you can capture a pawn, you must` },
   { id: 'paranoid', name: 'Paranoid', difficulty: 32, tag: 'PARANOID', description: `Your king must always be defended (you must be able to recapture if it were captured, or you lose)` },

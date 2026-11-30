@@ -73,7 +73,7 @@ It appears before the sound and theme toggles on the same row, including on
 narrow screens; the controls wrap together
 when there is not enough room beside the logo.
 This browser-based, local-first implementation is built with React, TypeScript,
-and Vite, with all 181 glossary drawbacks plus Heavy Traffic and Home Guard and automatic game saving.
+and Vite, with all 181 glossary drawbacks plus Heavy Traffic, Home Guard, and Overextended and automatic game saving.
 
 ## Run
 
@@ -275,7 +275,7 @@ opportunity expires after one reply. Pawn en passant also expires after one repl
 
 All **181 drawbacks** in the [Drawback glossary](https://www.drawbackchess.com/glossary)
 are available in the new-game selector and in-game glossary, alongside the custom
-Heavy Traffic and Home Guard drawbacks, for 183 total. This includes
+Heavy Traffic, Home Guard, and Overextended drawbacks, for 184 total. This includes
 movement and capture restrictions, compulsory moves, randomized terrain and
 turn restrictions, piece-specific memory, deadlines, and additional losses.
 Each catalogue entry stores a `difficulty` from 0 to 100, extracted from the
@@ -298,6 +298,12 @@ Pawns and kings do not count toward the reserve.
 Castling counts the relocated rook, but never the king. An opponent's capture
 does not immediately lose the game for breaking the reserve: the next move
 must restore it. If no move can do so, the normal no-legal-moves loss applies.
+
+Overextended is Medium (difficulty 50). Every move must leave at most two friendly
+non-pawn pieces on ranks 5-8 for White or 1-4 for Black. Kings count, and all
+promotion choices consume a slot. Pawns are unrestricted by this limit.
+Existing invaders may reposition or retreat, but bringing a third piece across
+the halfway line is forbidden, even when capturing the enemy king.
 
 Some examples:
 

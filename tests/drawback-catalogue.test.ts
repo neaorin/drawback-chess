@@ -56,8 +56,12 @@ describe('complete glossary coverage', () => {
     expect(difficultyLevel(DRAWBACKS.find(d => d.id === 'home-guard')!.difficulty).label).toBe('Easy');
   });
 
-  it('has 183 unique names and IDs with no unenforced catalogue entries', () => {
-    expect(DRAWBACKS).toHaveLength(183);
+  it('classifies Overextended as Medium', () => {
+    expect(difficultyLevel(DRAWBACKS.find(d => d.id === 'overextended')!.difficulty).label).toBe('Medium');
+  });
+
+  it('has 184 unique names and IDs with no unenforced catalogue entries', () => {
+    expect(DRAWBACKS).toHaveLength(184);
     expect(new Set(DRAWBACKS.map(d => d.name)).size).toBe(DRAWBACKS.length);
     expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(DRAWBACKS.length);
     const handled = new Set<string>([
