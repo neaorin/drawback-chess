@@ -15,6 +15,18 @@ function move(g: Game, from: string, to: string, promotion?: 'q' | 'r' | 'b' | '
 }
 const has = (g: Game, from: string, to: string) => legalMoves(g).some(m => m.from === index(from) && m.to === index(to));
 
+describe('Home Guard enforcement', () => {
+  it('lets an opponent capture a guard but requires restoring the reserve on the next move', () => {
+    const g = position({ h1: 'wk', h8: 'bk', a1: 'wr', b2: 'wn', d3: 'wr', b8: 'br' }, null, 'b');
+    g.drawbacks.w = 'home-guard';
+    const captured = move(g, 'b8', 'b2');
+    expect(captured.result).toBeNull();
+    expect(() => move(captured, 'd3', 'd4')).toThrow();
+    expect(has(captured, 'd3', 'd2')).toBe(true);
+    expect(move(captured, 'd3', 'd2').result).toBeNull();
+  });
+});
+
 describe('Heavy Traffic enforcement', () => {
   it('rejects crossing attacks through the public move API while allowing an attacked landing', () => {
     const g = position({ h1: 'wk', h8: 'bk', a1: 'wr', b4: 'bp' }, 'heavy-traffic');

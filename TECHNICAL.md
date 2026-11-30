@@ -67,7 +67,7 @@ It appears before the sound and theme toggles on the same row, including on
 narrow screens; the controls wrap together
 when there is not enough room beside the logo.
 This browser-based, local-first implementation is built with React, TypeScript,
-and Vite, with all 181 glossary drawbacks plus Heavy Traffic and automatic game saving.
+and Vite, with all 181 glossary drawbacks plus Heavy Traffic and Home Guard and automatic game saving.
 
 ## Run
 
@@ -269,7 +269,7 @@ opportunity expires after one reply. Pawn en passant also expires after one repl
 
 All **181 drawbacks** in the [Drawback glossary](https://www.drawbackchess.com/glossary)
 are available in the new-game selector and in-game glossary, alongside the custom
-Heavy Traffic drawback, for 182 total. This includes
+Heavy Traffic and Home Guard drawbacks, for 183 total. This includes
 movement and capture restrictions, compulsory moves, randomized terrain and
 turn restrictions, piece-specific memory, deadlines, and additional losses.
 Each catalogue entry stores a `difficulty` from 0 to 100, extracted from the
@@ -285,6 +285,13 @@ it does not impose ordinary check restrictions on the king. Attacks use enemy
 capture geometry, not their hidden drawback, with moving pieces removed from
 their origins so they cannot shield their own route. Pawn forward moves are not
 attacks, and other blockers still stop attack rays.
+
+Home Guard is Easy (difficulty 30). Every move must leave at least two friendly
+knights, bishops, rooks, or queens on ranks 1-2 for White or 7-8 for Black.
+Pawns and kings do not count toward the reserve.
+Castling counts the relocated rook, but never the king. An opponent's capture
+does not immediately lose the game for breaking the reserve: the next move
+must restore it. If no move can do so, the normal no-legal-moves loss applies.
 
 Some examples:
 

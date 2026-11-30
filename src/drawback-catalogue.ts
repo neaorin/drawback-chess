@@ -79,6 +79,7 @@ export const DRAWBACKS = [
   { id: 'hedonic-treadmill', name: 'Hedonic Treadmill', difficulty: 76, tag: 'HEDONIC TREADMILL', description: `You must move a piece at least as valuable as your opponent's last moved piece` },
   { id: 'hipster', name: 'Hipster', difficulty: 26, tag: 'HIPSTER', description: `Can't move the same piece type as your opponent's last move` },
   { id: 'hold-them-back', name: 'Hold them Back', difficulty: 55, tag: 'HOLD THEM BACK', description: `You lose if your opponent moves a pawn to your side of the board` },
+  { id: 'home-guard', name: 'Home Guard', difficulty: 30, tag: 'KEEP A RESERVE', description: `Every move must leave at least two of your knights, bishops, rooks, or queens on your two home ranks: ranks 1-2 as White or 7-8 as Black. Pawns and kings do not count.` },
   { id: 'homeland-security', name: 'Homeland Security', difficulty: 60, tag: 'HOMELAND SECURITY', description: `If your opponent moves into your 16 starting squares, you lose` },
   { id: 'hopscotch', name: 'Hopscotch', difficulty: 85, tag: 'HOPSCOTCH', description: `You must alternate moving to light and dark squares` },
   { id: 'horse-eats-first', name: 'Horse Eats First', difficulty: 30, tag: 'HORSE EATS FIRST', description: `As long as you have a knight, you can only capture with knights` },

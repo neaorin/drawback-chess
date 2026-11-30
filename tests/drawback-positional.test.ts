@@ -63,6 +63,7 @@ const scenarios: Scenario[] = [
   { id: 'gloomstalker', pieces: { a1: 'wr', a4: 'bp', d1: 'wr', d4: 'bp' }, forbidden: 'd1d4', allowed: 'a1a4' },
   { id: 'heavy-traffic', pieces: { a1: 'wr', b4: 'bp' }, forbidden: 'a1a4', allowed: 'a1a3' },
   { id: 'horse-eats-first', pieces: { a1: 'wr', a4: 'bp', d2: 'wn', f3: 'bp' }, forbidden: 'a1a4', allowed: 'd2f3' },
+  { id: 'home-guard', pieces: { a1: 'wr', b2: 'wn', e1: 'wk' }, forbidden: 'b2c4', allowed: 'a1a2' },
   { id: 'indecisive', pieces: { d4: 'wr', d6: 'bp', f4: 'bp', a1: 'wr', a3: 'bp' }, forbidden: 'd4d6', allowed: 'a1a3' },
   { id: 'inside-the-lines', pieces: { d4: 'wr', a2: 'wr' }, forbidden: 'd4d8', allowed: 'a2a3' },
   { id: 'just-passing-through', pieces: { a1: 'wr', a4: 'bp', d1: 'wr', d3: 'bp' }, forbidden: 'a1a4', allowed: 'd1d3' },
@@ -151,6 +152,40 @@ describe('positional drawback filters', () => {
 });
 
 describe('positional boundaries and geometry', () => {
+  describe.each(['w', 'b'] as const)('Home Guard for %s', color => {
+    const guard = (pieces: Pieces) => context('home-guard',
+      color === 'w' ? pieces : rotatePieces(pieces), color);
+    const code = (move: string) => color === 'w' ? move : rotateMove(move);
+
+    it('allows departure with a spare guard and excludes pawns, kings and enemies', () => {
+      expect(selected(guard({ a1: 'wr', b2: 'wn', c2: 'wb' }))).toContain(code('b2c4'));
+      expect(selected(guard({ a1: 'wr', b2: 'wn', c2: 'wp', e1: 'wk', h2: 'br' }))).not.toContain(code('b2c4'));
+      expect(selected(guard({ a1: 'wr', b2: 'wn', e1: 'wk' }))).toContain(code('e1e2'));
+      expect(selected(guard({ a1: 'wr', b2: 'wp', c2: 'wp', e1: 'wk' }))).toEqual([]);
+      expect(selected(guard({ a1: 'wr', b1: 'wn', c2: 'wp' }))).toContain(code('c2c3'));
+    });
+
+    it('requires a return to the home ranks when only one guard remains', () => {
+      const ctx = guard({ a1: 'wr', d3: 'wr', e1: 'wk' });
+      expect(selected(ctx)).toContain(code('d3d2'));
+      expect(selected(ctx)).not.toContain(code('d3d4'));
+      expect(selected(ctx)).not.toContain(code('e1e2'));
+      expect(selected(guard({ e1: 'wk', a1: 'wr' }))).toEqual([]);
+    });
+
+    it('allows captures and promotions elsewhere while two guards remain', () => {
+      const ctx = guard({ a1: 'wr', b2: 'wn', d4: 'wr', d6: 'bq', g7: 'wp' });
+      expect(selected(ctx)).toContain(code('d4d6'));
+      expect(selected(ctx)).toContain(code('g7g8q'));
+    });
+  });
+
+  it('keeps both rooks as guards after castling without counting the king', () => {
+    expect(selected(context('home-guard', { e1: 'wk', a1: 'wr', h1: 'wr' }))).toContain('e1g1');
+    expect(selected(context('home-guard', { e8: 'bk', a8: 'br', h8: 'br' }, 'b'))).toContain('e8c8');
+    expect(selected(context('home-guard', { e1: 'wk', h1: 'wr' }))).not.toContain('e1g1');
+  });
+
   describe('Heavy Traffic', () => {
     it('allows attacked origins, attacked destinations, and capturing an attacker', () => {
       const ctx = context('heavy-traffic', { d4: 'wr', d5: 'br', f8: 'br' });

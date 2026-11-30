@@ -2,7 +2,7 @@
 
 [Back to the README](README.md)
 
-All 182 drawbacks available in the game. Random squares, ranks, piece types,
+All 183 drawbacks available in the game. Random squares, ranks, piece types,
 and move schedules are assigned when a game starts.
 
 | Drawback | The catch |
@@ -79,6 +79,7 @@ and move schedules are assigned when a game starts.
 | Hedonic Treadmill | You must move a piece at least as valuable as your opponent's last moved piece |
 | Hipster | Can't move the same piece type as your opponent's last move |
 | Hold them Back | You lose if your opponent moves a pawn to your side of the board |
+| Home Guard | Every move must leave at least two of your knights, bishops, rooks, or queens on your two home ranks: ranks 1-2 as White or 7-8 as Black. Pawns and kings do not count. |
 | Homeland Security | If your opponent moves into your 16 starting squares, you lose |
 | Hopscotch | You must alternate moving to light and dark squares |
 | Horse Eats First | As long as you have a knight, you can only capture with knights |

@@ -52,8 +52,12 @@ describe('complete glossary coverage', () => {
     expect(DRAWBACKS.find(d => d.id === 'active-volcano')?.difficulty).toBe(17);
   });
 
-  it('has 182 unique names and IDs with no unenforced catalogue entries', () => {
-    expect(DRAWBACKS).toHaveLength(182);
+  it('classifies Home Guard as Easy', () => {
+    expect(difficultyLevel(DRAWBACKS.find(d => d.id === 'home-guard')!.difficulty).label).toBe('Easy');
+  });
+
+  it('has 183 unique names and IDs with no unenforced catalogue entries', () => {
+    expect(DRAWBACKS).toHaveLength(183);
     expect(new Set(DRAWBACKS.map(d => d.name)).size).toBe(DRAWBACKS.length);
     expect(new Set(DRAWBACKS.map(d => d.id)).size).toBe(DRAWBACKS.length);
     const handled = new Set<string>([

@@ -12,7 +12,7 @@ export const POSITIONAL_IDS = [
   'eat-your-vegetables', 'eisoptrophobia', 'elephants-fear-mice', 'entrenched',
   'exclusivity-clause', 'eye-of-sauron', 'false-prophets', 'far-sighted',
   'femme-fatale', 'forward-march', 'friendly-fire', 'get-down-mr-president',
-  'gloomstalker', 'heavy-traffic', 'horse-eats-first', 'indecisive', 'inside-the-lines',
+  'gloomstalker', 'heavy-traffic', 'home-guard', 'horse-eats-first', 'indecisive', 'inside-the-lines',
   'just-passing-through', 'lame-duck', 'leading-the-charge', 'leaps-and-bounds',
   'left-for-dead', 'lethal-attraction', 'medusa', 'messy-divorce', 'no-shuffling',
   'noblesse-oblige', 'outflanked', 'pack-mentality', 'peons-first', 'power-cells',
@@ -138,6 +138,9 @@ export function positionalMoves(ctx: RuleContext): Move[] {
         }
         return true;
       });
+    case 'home-guard':
+      return filter(m => ctx.after(m).board.filter((p, at) =>
+        p?.color === color && p.kind !== 'k' && p.kind !== 'p' && advance(at, color) <= 1).length >= 2);
     case 'horse-eats-first':
       return filter(m => !capture(m) || kind(m) === 'n' || squares(g, color, 'n').length === 0);
     case 'indecisive': {
