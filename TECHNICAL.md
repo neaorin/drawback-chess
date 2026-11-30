@@ -290,7 +290,9 @@ of enemy attacks. This also checks the rook's intermediate squares when castling
 it does not impose ordinary check restrictions on the king. Attacks use enemy
 capture geometry, not their hidden drawback, with moving pieces removed from
 their origins so they cannot shield their own route. Pawn forward moves are not
-attacks, and other blockers still stop attack rays.
+attacks, and other blockers still stop attack rays. On captures, the victim is
+removed before checking the route: its own attacks do not block the capture,
+but attacks from other enemies (including rays exposed by its removal) still do.
 
 Home Guard is Easy (difficulty 30). Every move must leave at least two friendly
 knights, bishops, rooks, or queens on ranks 1-2 for White or 7-8 for Black.

@@ -131,6 +131,7 @@ export function positionalMoves(ctx: RuleContext): Move[] {
         // Vacate the origins so moving pieces cannot shield their own route.
         board[m.from] = null;
         if (m.castle) board[m.castle.rookFrom] = null;
+        if (m.capture !== undefined) board[m.capture] = null;
         const route = { ...g, board, ep: null, kingPass: null };
         const dr = Math.sign(row(to) - row(from)), dc = Math.sign(file(to) - file(from));
         for (let r = row(from) + dr, f = file(from) + dc; r * 8 + f !== to; r += dr, f += dc) {

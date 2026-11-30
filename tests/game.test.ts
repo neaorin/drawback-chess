@@ -36,6 +36,14 @@ describe('Home Guard enforcement', () => {
 });
 
 describe('Heavy Traffic enforcement', () => {
+  it('allows the reported Rb8xg8 king capture', () => {
+    const g = position({
+      b8: 'wr', g8: 'bk', f2: 'wk', f1: 'wr',
+      a3: 'wp', d4: 'wp', e3: 'wp', h2: 'wp', d5: 'bp', e6: 'bp', h5: 'bp',
+    }, 'heavy-traffic');
+    expect(move(g, 'b8', 'g8').result).toEqual({ winner: 'w', reason: 'King captured' });
+  });
+
   it('rejects crossing attacks through the public move API while allowing an attacked landing', () => {
     const g = position({ h1: 'wk', h8: 'bk', a1: 'wr', b4: 'bp' }, 'heavy-traffic');
     expect(has(g, 'a1', 'a4')).toBe(false);

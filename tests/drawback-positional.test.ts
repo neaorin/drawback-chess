@@ -218,6 +218,23 @@ describe('positional boundaries and geometry', () => {
   });
 
   describe('Heavy Traffic', () => {
+    it.each(['w', 'b'] as const)('ignores the captured piece but not other attackers for %s', color => {
+      const options = (pieces: Pieces) => selected(context('heavy-traffic',
+        color === 'w' ? pieces : rotatePieces(pieces), color));
+      const code = (move: string) => color === 'w' ? move : rotateMove(move);
+      expect(options({ b8: 'wr', g8: 'bk' })).toContain(code('b8g8'));
+      expect(options({ b8: 'wr', g8: 'bk', f6: 'br' })).not.toContain(code('b8g8'));
+      expect(options({ a1: 'wq', d4: 'bq' })).toContain(code('a1d4'));
+      expect(options({ a1: 'wq', d4: 'bq', d2: 'br' })).not.toContain(code('a1d4'));
+      expect(options({ a1: 'wr', a8: 'br' })).toContain(code('a1a8'));
+      expect(options({ a1: 'wr', a8: 'br', h3: 'br' })).not.toContain(code('a1a8'));
+    });
+
+    it('still checks attacks exposed by removing the captured piece', () => {
+      const ctx = context('heavy-traffic', { a1: 'wq', d4: 'br', e5: 'bb' });
+      expect(selected(ctx)).not.toContain('a1d4');
+    });
+
     it('allows attacked origins, attacked destinations, and capturing an attacker', () => {
       const ctx = context('heavy-traffic', { d4: 'wr', d5: 'br', f8: 'br' });
       expect(selected(ctx)).toContain('d4f4');
