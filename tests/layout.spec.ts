@@ -100,7 +100,7 @@ for (const [width, height] of [[1024, 600], [1280, 720], [1440, 900], [1920, 108
       return column!.y + column!.height;
     }).toBeLessThanOrEqual(height - 15);
     const board = await page.locator('.board').boundingBox();
-    const sidebar = await page.locator('.sidebar').boundingBox();
+    const sidebar = await page.locator('.drawback-card').boundingBox();
     const column = await page.locator('.board-column').boundingBox();
     expect(column!.y + column!.height).toBeLessThanOrEqual(height - 15);
     expect(board!.width).toBeGreaterThan(height - 460);
@@ -126,6 +126,33 @@ test('board refits after resizing the window', async ({ page }) => {
   }).toBeLessThanOrEqual(685);
   const after = await page.locator('.board').boundingBox();
   expect(after!.width).toBeLessThan(before!.width);
+});
+
+test('wide finished Fog layout uses both sides and keeps the board and panels on screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1347, height: 768 });
+  const game = newGame('fog', 'fog', 42);
+  game.result = { winner: 'w', reason: 'King captured' };
+  await page.addInitScript(game => {
+    localStorage.setItem('drawback-chess-v1', JSON.stringify({
+      version: 1, game, mode: 'ai', human: 'w', flipped: false, strength: 200,
+    }));
+  }, game);
+  await page.goto('/');
+  await expect.poll(async () => (await page.locator('.board').boundingBox())!.width).toBeGreaterThan(480);
+  const board = await page.locator('.board').boundingBox();
+  const history = await page.locator('.history-card').boundingBox();
+  const drawback = await page.locator('.drawback-card').boundingBox();
+  expect(history!.x + history!.width).toBeLessThan(board!.x);
+  expect(drawback!.x).toBeGreaterThan(board!.x + board!.width);
+  expect(drawback!.y).toBeCloseTo(history!.y, 1);
+  for (const selector of ['.board-column', '.turn-card', '.drawback-card', '.opponent-card',
+    '.history-card', '.history-navigation', '.board-toolbar', '.engine-note']) {
+    const bounds = await page.locator(selector).boundingBox();
+    expect(bounds!.y + bounds!.height, selector).toBeLessThanOrEqual(768);
+  }
+  await page.getByRole('tab', { name: 'The essentials' }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('Capture the king.');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1347);
 });
 
 for (const [width, height] of [[320, 568], [360, 640], [390, 660], [390, 844], [430, 740], [768, 1024]]) {

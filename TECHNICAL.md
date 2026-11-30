@@ -33,8 +33,14 @@ under their drawback. The game enforces restrictions and highlights legal moves
 when you select a piece, so you never need to police the rules yourself.
 
 Play against a Stockfish-backed computer or a friend on the same device.
-On desktop, the board scales to fit the visible window, including player rows
-and board controls, and resizes with the window. Pieces fill 92% of their
+On desktop, the board scales to fit the visible window, including player rows,
+and resizes with the window. History navigation and board controls live beside
+the board rather than below it. Above 1120px wide, history, turn information, and
+controls occupy the left panel, the larger board sits in the center, and both
+drawbacks occupy the right panel, aligned to the top of move history.
+Shorter desktop windows use a compact header,
+and drawback cards size to their text rather than reserving empty space.
+Pieces fill 92% of their
 squares. Mobile uses compact player rows and places your drawback directly below
 the board, ahead of history and other secondary controls. The board always fills
 the available content width, including at the top of the page. Scrolling or browser

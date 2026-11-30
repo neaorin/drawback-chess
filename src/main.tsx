@@ -523,6 +523,8 @@ function App() {
             }) : <span className="captured-empty">None yet</span>}
           </div>}
           {playerRow(bottomColor)}
+        </section>
+        <aside className="sidebar">
           <div className="history-navigation" aria-label="Position navigation">
             <button disabled={!!overlay || !!sliding || viewPly === 0} onClick={() => navigateHistory(viewPly - 1)} aria-label="Previous position">←</button>
             <span role="status" aria-label="Displayed position">{reviewPosition ? `Reviewing ${viewPly} / ${game.history.length}` : `Latest position · ${game.history.length} plies`}</span>
@@ -530,14 +532,14 @@ function App() {
             {reviewPosition && <button className="text-button" disabled={!!overlay || !!sliding} onClick={() => navigateHistory(game.history.length)}>Return to latest</button>}
           </div>
           <div className="board-toolbar"><span><span className="status-dot" /> {mode === 'ai' ? 'YOU VS. COMPUTER' : 'LOCAL PASS & PLAY'} <span className="toolbar-separator">/</span> Unrated</span><button disabled={!!sliding} onClick={() => setFlipped(!flipped)} aria-label="Flip board" title="Flip board"><Icon name="flip" /></button></div>
-        </section>
-        <aside className="sidebar">
           <section className="turn-card"><div className="eyebrow">MOVE {Math.floor(viewPly / 2) + 1}<span className="live-tag">{reviewPosition ? 'REVIEW' : game.result ? 'FINISHED' : 'IN PLAY'}</span></div><h2 aria-live="polite">{turnText}</h2>{(reviewPosition || game.result) && <p>{reviewPosition ? 'Read-only position. Use Left / Right to browse, or return to the latest move to play.' : game.result?.reason}</p>}{repeatedPosition && <div className="repetition-notice" role="status" aria-label="Position repetition">Position seen twice. A third occurrence is a draw.</div>}{game.result && <button className="primary-button" onClick={newMatch}>Play again <Icon name="arrow" /></button>}</section>
+          <div className="drawback-panels">
           <section className="drawback-card"><div className="card-heading"><span><Icon name="shield" /> Your drawback</span><span className="secret-tag">{revealed[viewer] ? 'REVEALED' : 'ONLY YOU'}</span></div>
             <div className="drawback-content">{!handoff && !(mode === 'local' && sliding) && <><div className="eyebrow">{ownDrawback.tag}</div><h3>{ownDrawback.name}</h3><p>{ownDescription}</p><div className="move-info-slot"><span className="move-info-sizing" aria-hidden="true">{ownDescription}</span>{moveInfo && moveInfo !== ownDescription && <div className="move-info" role="status" aria-label="Your move restriction"><p>{moveInfo}</p></div>}</div></>}</div>
             <div className="reveal-row"><span>{revealed[viewer] ? 'Your opponent can see your rule.' : 'Feeling transparent?'}</span><button disabled={revealed[viewer] || handoff} onClick={() => setConfirmReveal(viewer)}>{revealed[viewer] ? 'Revealed' : 'Reveal to opponent'} <Icon name="arrow" /></button></div>
           </section>
           <section className="opponent-card"><div className="opponent-symbol"><Icon name={revealed[other(viewer)] ? 'eye' : 'shield'} /></div><div><h3>{revealed[other(viewer)] ? opponentDrawback.name : 'Their drawback? A mystery.'}</h3><p>{revealed[other(viewer)] ? drawbackDescription(displayedGame, other(viewer)) : 'Watch their moves. Read between the squares.'}</p></div></section>
+          </div>
           <section className="history-card"><div className="tabs" role="tablist" aria-label="Game information"><button role="tab" aria-selected={tab === 'moves'} className={tab === 'moves' ? 'active-tab' : ''} onClick={() => setTab('moves')}>Move history <span>{game.history.length}</span></button><button role="tab" aria-selected={tab === 'rules'} className={tab === 'rules' ? 'active-tab' : ''} onClick={() => setTab('rules')}>The essentials</button></div>
             {tab === 'moves' ? <div ref={historyRef} className="move-history" role="tabpanel" aria-label="Move history">{!game.history.length ? <div className="empty-history"><span>♙</span><p>A blank board of possibilities.</p><small>Your moves will appear here.</small></div> :
               Array.from({ length: Math.ceil(game.history.length / 2) }, (_, n) => <div className="move-pair" key={n}><span>{n + 1}.</span>{[game.history[n * 2], game.history[n * 2 + 1]].map((entry, col) => <span key={col}>{!entry ? '…' : fogHandoff || (fogged && entry.color !== viewer) ? 'Hidden move' : entry.label}</span>)}</div>)}</div> :

@@ -1,5 +1,7 @@
 # Drawback Chess
 
+> **Play this game at [drawback-chess.app](https://drawback-chess.app)**  
+  
 Browser-based chess with a secret disadvantage, inspired by
 [Drawback Chess](https://www.drawbackchess.com/). Each player gets a hidden
 drawback that changes how they can play. You know yours, but discovering your
